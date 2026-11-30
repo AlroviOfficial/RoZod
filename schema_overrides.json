@@ -531,5 +531,51 @@
         "description": "Whether or not to pay for the badge with user funds, or group funds."
       }
     }
+  },
+  "avatarv4": {
+    "Roblox.Api.Avatar.Models.V4.AvatarModelV4": {
+      "playerAvatarType": {
+        "type": "string",
+        "enum": [
+          "R6",
+          "R15"
+        ],
+        "description": "The avatar type."
+      }
+    },
+    "Roblox.Api.Avatar.Models.V4.OutfitModelV4": {
+      "playerAvatarType": {
+        "type": "string",
+        "enum": [
+          "R6",
+          "R15"
+        ],
+        "description": "The player avatar type."
+      },
+      "outfitType": {
+        "type": "string",
+        "description": "The type of the outfit."
+      }
+    }
+  },
+  "followingsv2": {
+    "Roblox.Followings.Api.Models.FollowsByTypeResponse": {
+      "followerType": {
+        "type": "string",
+        "enum": [
+          "Invalid",
+          "User"
+        ],
+        "description": "Type of the follower entity."
+      },
+      "sourceType": {
+        "type": "string",
+        "enum": [
+          "Invalid",
+          "Universe"
+        ],
+        "description": "Type of the source entity."
+      }
+    }
   }
 }

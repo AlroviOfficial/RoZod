@@ -11,6 +11,7 @@ https://prod.docsiteassets.roblox.com/assets/en-us/cloud/legacy/friends/v1.json
 https://prod.docsiteassets.roblox.com/assets/en-us/cloud/legacy/avatar/v1.json
 https://prod.docsiteassets.roblox.com/assets/en-us/cloud/legacy/avatar/v2.json
 https://prod.docsiteassets.roblox.com/assets/en-us/cloud/legacy/avatar/v3.json
+https://prod.docsiteassets.roblox.com/assets/en-us/cloud/legacy/avatar/v4.json
 
 https://prod.docsiteassets.roblox.com/assets/en-us/cloud/legacy/catalog/v1.json
 https://prod.docsiteassets.roblox.com/assets/en-us/cloud/legacy/catalog/v2.json

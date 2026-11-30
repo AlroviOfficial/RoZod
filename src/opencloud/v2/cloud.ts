@@ -484,7 +484,7 @@ const TranslateTextRequest = z.object({
 });
 const TranslateTextResponse = z.object({
   sourceLanguageCode: z.string(),
-  translations: z.string(),
+  translations: z.record(z.string(), z.string()),
 });
 const AssetQuota = z.object({
   path: z.string(),
@@ -580,7 +580,7 @@ const UserNotification_Payload_AnalyticsData = z.object({
 const UserNotification_Payload = z.object({
   type: z.enum(['TYPE_UNSPECIFIED', 'MOMENT']),
   messageId: z.string(),
-  parameters: UserNotification_Payload_ParameterValue,
+  parameters: z.record(z.string(), UserNotification_Payload_ParameterValue),
   joinExperience: UserNotification_Payload_JoinExperience,
   analyticsData: UserNotification_Payload_AnalyticsData,
 });

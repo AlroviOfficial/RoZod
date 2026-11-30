@@ -181,8 +181,9 @@ function fixDoubleBackslashInRegex(content) {
 }
 
 /**
- * Transform content by rewriting single-argument z.record(valueSchema) to valueSchema
- * Only rewrites when the argument list to z.record has no top-level comma.
+ * Rewrite the Zod v3 single-argument z.record(valueSchema), which the generator emits for
+ * `additionalProperties` dictionaries, to Zod v4's z.record(z.string(), valueSchema).
+ * Two-argument calls are kept, so the transform is idempotent; nested records are rewritten too.
  */
 function fixZodRecordSingleArg(content) {
   const needle = 'z.record(';
@@ -237,15 +238,13 @@ function fixZodRecordSingleArg(content) {
       i += 1;
     }
 
-    const args = content.slice(argsStart, i);
+    const args = fixZodRecordSingleArg(content.slice(argsStart, i));
     const trimmed = args.trim();
 
     if (sawTopLevelComma) {
-      // Already two-argument form: keep original call intact
       output += 'z.record(' + args + ')';
     } else {
-      // Single-argument form: z.record(valueSchema) -> valueSchema
-      output += trimmed.length > 0 ? trimmed : 'z.unknown()';
+      output += `z.record(z.string(), ${trimmed.length > 0 ? trimmed : 'z.unknown()'})`;
     }
 
     cursor = i + 1; // move past closing ')'

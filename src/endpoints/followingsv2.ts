@@ -5,7 +5,7 @@ const Roblox_Followings_Api_Models_FollowsByTypeResponse = z.object({
   followerType: z.enum(['Invalid', 'User']),
   followerId: z.number().int(),
   sourceType: z.enum(['Invalid', 'Universe']),
-  followedSources: z.string().datetime({ offset: true }),
+  followedSources: z.record(z.string(), z.string().datetime({ offset: true })),
 });
 
 /**

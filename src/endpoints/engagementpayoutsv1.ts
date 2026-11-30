@@ -39,7 +39,7 @@ export const getUniversePayoutHistory = endpoint({
     startDate: z.string(),
     endDate: z.string(),
   },
-  response: Roblox_EngagementPayouts_Api_PayoutResponseModel,
+  response: z.record(z.string(), Roblox_EngagementPayouts_Api_PayoutResponseModel),
   errors: [
     {
       status: 400,

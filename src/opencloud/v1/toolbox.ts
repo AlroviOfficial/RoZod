@@ -123,7 +123,7 @@ const SearchCreatorStoreAssetsResponse = z.object({
   totalResults: z.number().int(),
   filteredKeyword: z.string().nullable(),
 });
-const ProblemDetails = z.unknown().nullable();
+const ProblemDetails = z.record(z.string(), z.unknown().nullable());
 const HttpValidationProblemDetails = ProblemDetails;
 
 /**

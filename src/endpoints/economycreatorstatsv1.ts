@@ -3,14 +3,14 @@ import { endpoint } from '..';
 
 const Roblox_EconomyCreatorStats_Api_Models_StatisticsResponse = z.object({
   dataGranularity: z.enum(['Hourly', 'Daily', 'Monthly']),
-  data: z.array(z.array(z.number())),
+  data: z.record(z.string(), z.array(z.array(z.number()))),
 });
 
 /**
  * @api GET https://economycreatorstats.roblox.com/v1/universes/:universeId/stats
  * @summary Get statistics data for a universe.
  * @param universeId The universe id.
- * @param Type
+ * @param Type The type of a statistics dataset. ['PremiumUpsells' = 0, 'PremiumVisits' = 1]
  * @param StartTime
  * @param EndTime
  */

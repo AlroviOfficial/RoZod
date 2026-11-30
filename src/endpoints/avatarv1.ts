@@ -142,11 +142,11 @@ const Roblox_Api_Avatar_Models_DefaultClothingAssets = z.object({
 });
 const Roblox_Api_Avatar_Models_AvatarRulesModel = z.object({
   playerAvatarTypes: z.array(z.union([z.literal(1), z.literal(3)])),
-  scales: Roblox_Api_Avatar_Models_ScaleRulesModel,
+  scales: z.record(z.string(), Roblox_Api_Avatar_Models_ScaleRulesModel),
   wearableAssetTypes: z.array(Roblox_Api_Avatar_Models_AssetTypeRulesModel),
   accessoryRefinementTypes: z.array(z.number()),
-  accessoryRefinementLowerBounds: Roblox_Api_Avatar_Models_AccessoryRefinementModel,
-  accessoryRefinementUpperBounds: Roblox_Api_Avatar_Models_AccessoryRefinementModel,
+  accessoryRefinementLowerBounds: z.record(z.string(), Roblox_Api_Avatar_Models_AccessoryRefinementModel),
+  accessoryRefinementUpperBounds: z.record(z.string(), Roblox_Api_Avatar_Models_AccessoryRefinementModel),
   bodyColorsPalette: z.array(Roblox_Api_Avatar_Models_BodyColorModel),
   basicBodyColorsPalette: z.array(Roblox_Api_Avatar_Models_BodyColorModel),
   minimumDeltaEBodyColorDifference: z.number(),
